@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>Messie Croyance KIMANI — Site personnel</title>
+<meta name="description" content="Site personnel de Messie Croyance KIMANI, étudiant en Licence 1 Informatique à l'ESGAE, Brazzaville.">
+<style>
+  :root {
+    --noir:#0b0b0f;
+    --noir2:#15151c;
+    --carte:#1b1b24;
+    --or:#d4af37;
+    --or-clair:#f0d77a;
+    --texte:#ececf1;
+    --gris:#9a9aaa;
+    --ligne:#2c2c38;
+  }
+  * { box-sizing:border-box; }
+  /* 9. Défilement fluide */
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#1c1c28 0%,var(--noir) 60%); background-attachment:fixed; color:var(--texte); line-height:1.6; min-height:100vh; }
+
+  /* 5. Menu collant (sticky) */
+  nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:rgba(11,11,15,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:padding .3s, background .3s, border-color .3s; }
+  nav.reduit { padding:7px 16px; background:rgba(11,11,15,.88); border-bottom-color:var(--or); }
+  .marque { color:var(--or-clair); font-weight:800; letter-spacing:1px; text-decoration:none; }
+  .marque span { color:var(--or); }
+  .liens { display:flex; align-items:center; gap:4px; }
+  .liens a, .liens button.plus { color:var(--texte); background:none; border:none; font:inherit; font-size:.9rem; padding:7px 10px; border-radius:99px; cursor:pointer; text-decoration:none; transition:background .2s, color .2s, transform .15s; }
+  /* 6. Retour visuel au survol */
+  .liens a:hover, .liens button.plus:hover { background:rgba(212,175,55,.15); color:var(--or-clair); }
+  .liens a:active, .liens button.plus:active { transform:scale(.94); }
+
+  /* 7. Menu déroulant */
+  .deroulant { position:relative; }
+  .menu { position:absolute; right:0; top:calc(100% + 8px); min-width:170px; background:var(--carte); border:1px solid var(--or); border-radius:12px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.6); opacity:0; visibility:hidden; transform:translateY(-8px) scale(.97); transform-origin:top right; transition:opacity .2s, transform .2s, visibility .2s; }
+  .deroulant.ouvert .menu { opacity:1; visibility:visible; transform:none; }
+  .menu a { display:block; padding:10px 14px; border-radius:8px; }
+  .fleche { display:inline-block; transition:transform .25s; }
+  .deroulant.ouvert .fleche { transform:rotate(180deg); }
+
+  header { text-align:center; padding:34px 20px 34px; border-bottom:2px solid var(--or); background:linear-gradient(180deg,#000 0%,var(--noir2) 100%); }
+  .avatar { width:200px; height:270px; max-width:70%; border-radius:18px; background:#000; object-fit:cover; object-position:50% 35%; border:3px solid var(--or); box-shadow:0 0 26px rgba(212,175,55,.45); display:block; margin:0 auto 18px; animation:flotte 5s ease-in-out infinite; }
+  @keyframes flotte { 0%,100% { transform:translateY(0); box-shadow:0 0 26px rgba(212,175,55,.4); } 50% { transform:translateY(-8px); box-shadow:0 8px 34px rgba(212,175,55,.65); } }
+  h1 { margin:0 0 8px; font-size:1.7rem; color:var(--or-clair); letter-spacing:.5px; }
+  h1::before, h1::after { content:"⚜"; color:var(--or); margin:0 10px; font-size:1.1rem; }
+  header p { margin:0 auto; max-width:520px; color:var(--gris); }
+  .entree { animation:entree .8s ease both; }
+  .entree.d1 { animation-delay:.15s; } .entree.d2 { animation-delay:.3s; }
+  @keyframes entree { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+
+  main { max-width:720px; margin:0 auto; padding:10px 16px 60px; }
+
+  /* Cartes + 2. projecteur du curseur + 3. inclinaison 3D */
+  .carte { position:relative; overflow:hidden; background:var(--carte); border:1px solid var(--ligne); border-left:4px solid var(--or); border-radius:14px; padding:18px 20px; margin-top:16px; box-shadow:0 4px 14px rgba(0,0,0,.35); transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; will-change:transform; }
+  .carte::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(212,175,55,.2), transparent 65%); opacity:0; transition:opacity .3s; }
+  .carte:hover { box-shadow:0 10px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(212,175,55,.35); border-color:rgba(212,175,55,.5); }
+  .carte:hover::before { opacity:1; }
+  .carte.incline { transition:transform .08s linear, box-shadow .3s, border-color .3s; }
+
+  h2 { margin:0 0 10px; font-size:1.15rem; color:var(--or); }
+  ul { margin:0; padding-left:20px; }
+  li { transition:transform .2s, color .2s; }
+  li:hover { transform:translateX(6px); color:var(--or-clair); }
+  li::marker { color:var(--or); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:9px 6px; border-bottom:1px solid var(--ligne); font-size:.95rem; transition:background .2s; }
+  th { color:var(--or-clair); font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(212,175,55,.07); }
+  .comp { margin-bottom:14px; }
+  .comp-top { display:flex; justify-content:space-between; font-weight:600; }
+  .barre { height:10px; background:#2a2a36; border-radius:99px; overflow:hidden; margin-top:5px; }
+  .barre span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--or),var(--or-clair)); border-radius:99px; transition:width 1.3s cubic-bezier(.2,.8,.2,1) .3s; }
+  .etoiles { color:var(--or); letter-spacing:2px; }
+  .encours { color:var(--gris); font-weight:400; font-style:italic; }
+  a { color:var(--or-clair); }
+
+  /* Sections à ouvrir (Loisirs, Contact) */
+  summary { cursor:pointer; list-style:none; font-size:1.15rem; font-weight:700; color:var(--or); display:flex; justify-content:space-between; align-items:center; transition:color .2s; }
+  summary:hover { color:var(--or-clair); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"＋"; font-size:1.3rem; }
+  details[open] summary::after { content:"−"; }
+  details[open] summary { margin-bottom:12px; }
+  details > :not(summary) { animation:ouvre .3s ease; }
+  @keyframes ouvre { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+  a.wa { display:inline-block; background:linear-gradient(135deg,#25d366,#128c4a); color:#fff; text-decoration:none; font-weight:700; padding:12px 24px; border-radius:99px; box-shadow:0 4px 14px rgba(37,211,102,.35); transition:box-shadow .25s, filter .25s; }
+  a.wa:hover { box-shadow:0 8px 26px rgba(37,211,102,.6); filter:brightness(1.1); }
+  a.wa:active { filter:brightness(.9); }
+  .aimant { display:inline-block; transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+
+  /* 10. Bouton retour en haut */
+  #haut { position:fixed; right:18px; bottom:22px; width:48px; height:48px; border-radius:50%; border:2px solid var(--or); background:rgba(11,11,15,.9); color:var(--or-clair); font-size:1.3rem; cursor:pointer; z-index:60; opacity:0; visibility:hidden; transform:translateY(20px); transition:opacity .3s, transform .3s, visibility .3s, background .2s, box-shadow .2s; }
+  #haut.visible { opacity:1; visibility:visible; transform:none; }
+  #haut:hover { background:var(--or); color:#000; box-shadow:0 0 20px rgba(212,175,55,.6); }
+  #haut:active { transform:scale(.9); }
+
+  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:0 16px 30px; }
+  footer span { color:var(--or); }
+
+  /* 4. Apparition au défilement */
+  .js .reveal { opacity:0; translate:0 44px; transition:opacity .8s ease, translate .8s cubic-bezier(.2,.8,.2,1); }
+  .js .reveal.visible { opacity:1; translate:0 0; }
+  .js .reveal.visible .barre span { width:var(--niveau); }
+
+  /* 8. Curseur personnalisé (souris uniquement) */
+  .curseur-actif, .curseur-actif a, .curseur-actif button, .curseur-actif summary { cursor:none; }
+  .point, .anneau { position:fixed; top:0; left:0; pointer-events:none; z-index:999; border-radius:50%; opacity:0; transition:opacity .3s; }
+  .curseur-actif .point, .curseur-actif .anneau { opacity:1; }
+  .point { width:8px; height:8px; margin:-4px 0 0 -4px; background:var(--or-clair); }
+  .anneau { width:36px; height:36px; margin:-18px 0 0 -18px; border:2px solid var(--or); transition:opacity .3s, width .25s, height .25s, margin .25s, background .25s; }
+  .anneau.survol { width:56px; height:56px; margin:-28px 0 0 -28px; background:rgba(212,175,55,.15); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation:none !important; transition-duration:.01ms !important; }
+    .js .reveal { opacity:1; translate:none; }
+    .barre span { width:var(--niveau) !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="marque" href="#accueil" data-cible="accueil"><span>⚜</span> MK</a>
+  <div class="liens">
+    <a href="#parcours" data-cible="parcours">Parcours</a>
+    <a href="#competences" data-cible="competences">Compétences</a>
+    <div class="deroulant" id="deroulant">
+      <button class="plus" id="btn-plus" aria-haspopup="true" aria-expanded="false">Plus <span class="fleche">▾</span></button>
+      <div class="menu" role="menu">
+        <a href="#loisirs" data-cible="loisirs" role="menuitem">Mes loisirs</a>
+        <a href="#contact" data-cible="contact" role="menuitem">Me contacter</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header id="accueil">
+  <img class="avatar entree" src="profil.jpg" alt="Photo de profil de Messie KIMANI">
+  <h1 class="entree d1">Messie Croyance KIMANI</h1>
+  <p class="entree d2">Étudiant en Licence 1 Informatique à l'ESGAE, Brazzaville. Jeune programmeur en formation, je veux créer des services numériques utiles.</p>
+</header>
+
+<main>
+  <section class="carte reveal">
+    <h2>Ce que j'apprends</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Linux et la ligne de commande</li>
+    </ul>
+  </section>
+
+  <section class="carte reveal">
+    <h2>Mes objectifs pour l'année</h2>
+    <ul>
+      <li>Mettre mon site en ligne</li>
+      <li>Réussir mon projet de fin de module</li>
+      <li>Faire un stage dans une entreprise du numérique</li>
+    </ul>
+  </section>
+
+  <section class="carte reveal" id="parcours">
+    <h2>Mon parcours</h2>
+    <table>
+      <tr><th>Formation</th><th>Établissement</th></tr>
+      <tr><td>Licence 1 Informatique (2026–2027)</td><td><a href="https://www.esgae.org">ESGAE</a>, Brazzaville</td></tr>
+      <tr><td>Baccalauréat série C</td><td>Cours Sainte Rita</td></tr>
+      <tr><td>BEPC</td><td>Les Roses</td></tr>
+    </table>
+  </section>
+
+  <section class="carte reveal" id="competences">
+    <h2>Mes compétences</h2>
+    <div class="comp">
+      <div class="comp-top"><span>HTML</span><span class="etoiles">★★★★☆</span></div>
+      <div class="barre"><span style="--niveau:80%"></span></div>
+    </div>
+    <div class="comp">
+      <div class="comp-top"><span>CSS</span><span class="etoiles">★★★★☆</span></div>
+      <div class="barre"><span style="--niveau:80%"></span></div>
+    </div>
+    <div class="comp">
+      <div class="comp-top"><span>JavaScript</span><span class="encours">en apprentissage</span></div>
+    </div>
+  </section>
+
+  <details class="carte reveal" id="loisirs">
+    <summary>Mes loisirs</summary>
+    <ul>
+      <li>Hapkido</li>
+      <li>Lecture de romans</li>
+      <li>Montage vidéo</li>
+      <li>Écriture</li>
+    </ul>
+  </details>
+
+  <details class="carte reveal" id="contact">
+    <summary>Me contacter</summary>
+    <p>Une question, une idée de projet ? Écris-moi sur WhatsApp.</p>
+    <span class="aimant"><a class="wa" href="https://wa.me/242067489078?text=Bonjour%20Messie%2C%20j'ai%20vu%20ton%20site%20!" target="_blank" rel="noopener">Me contacter sur WhatsApp</a></span>
+  </details>
+</main>
+
+<footer><span>⚜</span> © 2026 Messie Croyance KIMANI <span>⚜</span></footer>
+
+<button id="haut" aria-label="Retour en haut de la page" class="aimant">↑</button>
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  racine.classList.add('js');
+  var souris = window.matchMedia('(pointer: fine)').matches;
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 4. Apparition au défilement */
+  var revelations = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduit) {
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revelations.forEach(function (el) { obs.observe(el); });
+  } else {
+    revelations.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* 5. Menu collant qui rétrécit + 10. bouton retour en haut */
+  var nav = document.getElementById('nav');
+  var haut = document.getElementById('haut');
+  function surDefilement() {
+    var y = window.scrollY || window.pageYOffset;
+    nav.classList.toggle('reduit', y > 40);
+    haut.classList.toggle('visible', y > 400);
+  }
+  window.addEventListener('scroll', surDefilement, { passive: true });
+  surDefilement();
+  haut.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* 7. Menu déroulant */
+  var deroulant = document.getElementById('deroulant');
+  var btnPlus = document.getElementById('btn-plus');
+  function fermerMenu() { deroulant.classList.remove('ouvert'); btnPlus.setAttribute('aria-expanded', 'false'); }
+  btnPlus.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var ouvert = deroulant.classList.toggle('ouvert');
+    btnPlus.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) { if (!deroulant.contains(e.target)) fermerMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
+
+  /* 9. Défilement fluide vers les sections (ouvre Loisirs / Contact) */
+  document.querySelectorAll('[data-cible]').forEach(function (lien) {
+    lien.addEventListener('click', function (e) {
+      e.preventDefault();
+      var cible = document.getElementById(lien.getAttribute('data-cible'));
+      if (!cible) return;
+      if (cible.tagName === 'DETAILS') cible.open = true;
+      cible.classList.add('visible');
+      var posY = cible.id === 'accueil' ? 0 : cible.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: posY, behavior: 'smooth' });
+      fermerMenu();
+    });
+  });
+
+  if (!souris || reduit) return;
+
+  /* 2. Projecteur + 3. Inclinaison 3D sur les cartes */
+  document.querySelectorAll('.carte').forEach(function (carte) {
+    carte.addEventListener('pointermove', function (e) {
+      var r = carte.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      carte.style.setProperty('--mx', x + 'px');
+      carte.style.setProperty('--my', y + 'px');
+      var rx = ((y / r.height) - 0.5) * -7;
+      var ry = ((x / r.width) - 0.5) * 7;
+      carte.classList.add('incline');
+      carte.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(1.01)';
+    });
+    carte.addEventListener('pointerleave', function () {
+      carte.classList.remove('incline');
+      carte.style.transform = '';
+    });
+  });
+
+  /* 1. Boutons magnétiques */
+  var aimants = document.querySelectorAll('.aimant');
+  document.addEventListener('pointermove', function (e) {
+    aimants.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      var portee = Math.max(r.width, r.height) * 1.1 + 30;
+      if (dist < portee) {
+        el.style.transform = 'translate(' + (dx * 0.35).toFixed(1) + 'px,' + (dy * 0.35).toFixed(1) + 'px)';
+      } else {
+        el.style.transform = '';
+      }
+    });
+  });
+
+  /* 8. Curseur personnalisé */
+  var point = document.createElement('div'); point.className = 'point';
+  var anneau = document.createElement('div'); anneau.className = 'anneau';
+  document.body.appendChild(point); document.body.appendChild(anneau);
+  racine.classList.add('curseur-actif');
+  var cx = -100, cy = -100, ax = -100, ay = -100;
+  document.addEventListener('pointermove', function (e) {
+    cx = e.clientX; cy = e.clientY;
+    point.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    var sur = e.target.closest && e.target.closest('a, button, summary');
+    anneau.classList.toggle('survol', !!sur);
+  });
+  document.addEventListener('mouseleave', function () { point.style.opacity = 0; anneau.style.opacity = 0; });
+  document.addEventListener('mouseenter', function () { point.style.opacity = ''; anneau.style.opacity = ''; });
+  (function boucle() {
+    ax += (cx - ax) * 0.18; ay += (cy - ay) * 0.18;
+    anneau.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
+    requestAnimationFrame(boucle);
+  })();
+})();
+</script>
+</body>
+</html>
